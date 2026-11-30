@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22102c">
+<title>Malkin ke liye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#22102c;
+    --plum:#3a1a4b;
+    --rose:#ff6f91;
+    --blush:#ffe4ec;
+    --butter:#ffd98a;
+    --lilac:#c9b2ff;
+    --hand:'Caveat','Segoe Script','Bradley Hand',cursive;
+    --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{
+    background:var(--night);
+    color:var(--blush);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.6;
+    overflow:hidden;
+  }
+  /* quiet starfield, no motion */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 12%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1px 1px at 22% 38%,var(--blush) 50%,transparent 52%),
+      radial-gradient(2px 2px at 36% 8%,var(--butter) 50%,transparent 52%),
+      radial-gradient(1px 1px at 51% 27%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1.5px 1.5px at 67% 14%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1px 1px at 81% 33%,var(--lilac) 50%,transparent 52%),
+      radial-gradient(2px 2px at 92% 9%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1px 1px at 14% 62%,var(--lilac) 50%,transparent 52%),
+      radial-gradient(1.5px 1.5px at 44% 71%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1px 1px at 73% 58%,var(--blush) 50%,transparent 52%),
+      radial-gradient(2px 2px at 88% 76%,var(--butter) 50%,transparent 52%),
+      radial-gradient(1px 1px at 28% 88%,var(--blush) 50%,transparent 52%),
+      radial-gradient(1.5px 1.5px at 60% 93%,var(--lilac) 50%,transparent 52%);
+  }
+
+  /* ---------- pages ---------- */
+  .page{
+    position:absolute;inset:0;overflow-y:auto;display:flex;
+    padding:2rem 1.4rem 5rem;
+    opacity:0;visibility:hidden;
+    transition:opacity .5s ease,visibility 0s linear .5s;
+  }
+  .page.active{
+    opacity:1;visibility:visible;
+    transition:opacity .5s ease .1s,visibility 0s;
+  }
+  .inner{
+    margin:auto;width:100%;max-width:32rem;
+    transform:translateY(14px);
+    transition:transform .6s ease .1s;
+  }
+  .page.active .inner{transform:none}
+
+  h1,h2{
+    font-family:var(--hand);font-weight:700;
+    line-height:1.02;color:var(--blush);
+  }
+  h1{font-size:clamp(3rem,13vw,5rem)}
+  h2{font-size:clamp(2.3rem,9vw,3.4rem);margin-bottom:1.4rem}
+  h1:focus,h2:focus{outline:none}
+  .lead{font-size:1.15rem;max-width:26rem}
+
+  .center{text-align:center}
+  .center .lead{margin-inline:auto}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font:700 1.05rem var(--body);
+    border:0;border-radius:999px;cursor:pointer;
+    padding:.85rem 1.7rem;
+    background:var(--rose);color:var(--night);
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);background:#ff8aa6}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 2px var(--lilac)}
+  .btn.ghost:hover{background:rgba(201,178,255,.14)}
+  button:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+  .actions{margin-top:2.2rem}
+
+  /* ---------- 1. cover ---------- */
+  .heart-btn{
+    display:block;margin:2rem auto .4rem;padding:1rem;
+    background:none;border:0;border-radius:50%;cursor:pointer;
+  }
+  .heart-btn svg{
+    display:block;width:min(52vw,11.5rem);height:auto;fill:var(--rose);
+    filter:drop-shadow(0 0 30px rgba(255,111,145,.55));
+    animation:beat 1.8s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    14%{transform:scale(1.12)}
+    28%{transform:scale(1)}
+    42%{transform:scale(1.07)}
+    70%{transform:scale(1)}
+  }
+  .tap-hint{font-family:var(--hand);font-size:1.8rem;font-weight:600;color:var(--butter)}
+
+  /* ---------- 2. reasons ---------- */
+  .reasons{list-style:none;padding:0;display:grid;gap:1.1rem}
+  .reasons li{
+    display:grid;grid-template-columns:1.6rem 1fr;gap:.5rem;
+    font-size:1.12rem;
+  }
+  .reasons li::before{content:"\2665";color:var(--rose);font-size:1.15rem;line-height:1.5}
+
+  /* ---------- 3. always with you ---------- */
+  .hint{color:var(--lilac);margin:-.6rem 0 1.4rem;font-size:1rem}
+  #wishes{display:grid}
+  .wish{border-bottom:1px solid rgba(255,228,236,.18)}
+  .wish:first-child{border-top:1px solid rgba(255,228,236,.18)}
+  .wish-q{
+    display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;
+    width:100%;text-align:left;
+    background:none;border:0;cursor:pointer;color:var(--blush);
+    font:700 1.9rem/1.1 var(--hand);padding:.9rem .2rem;
+  }
+  .wish-q .h{font:400 1.4rem/1 var(--body);color:var(--rose)}
+  .wish-a{
+    padding:0 .2rem 1.1rem;font-size:1.12rem;color:var(--butter);
+    animation:rise .5s ease;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- 4. letter ---------- */
+  #letter-body{white-space:pre-line;font-size:1.1rem;line-height:1.7;max-width:30rem;cursor:default}
+  #letter-body .rest{color:transparent}
+  .later{visibility:hidden;opacity:0;transition:opacity .6s ease}
+  .later.show{visibility:visible;opacity:1}
+  .sign{font-family:var(--hand);font-size:2.1rem;font-weight:700;color:var(--butter);line-height:1.1;margin-top:1.4rem}
+
+  /* ---------- 5. promises ---------- */
+  #promises{display:grid;gap:.4rem}
+  .promise{
+    display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start;
+    width:100%;text-align:left;
+    background:none;border:0;border-radius:10px;cursor:pointer;
+    color:var(--blush);font:inherit;font-size:1.12rem;line-height:1.5;
+    padding:.7rem .5rem;
+  }
+  .promise:hover{background:rgba(255,228,236,.06)}
+  .promise .h{font-size:1.6rem;line-height:1.2;color:var(--rose)}
+  .promise[aria-pressed="true"] .h{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
+
+  /* ---------- 6. finale ---------- */
+  .question{font-family:var(--hand);font-weight:700;font-size:clamp(2.4rem,10vw,3.8rem);line-height:1.05;margin-bottom:2rem}
+  .choices{display:flex;justify-content:center;align-items:center;gap:1.2rem;flex-wrap:wrap;min-height:5.5rem}
+  #yes{font-size:1.25rem;padding:1rem 2.4rem;transition:transform .25s ease,background .15s ease}
+  .no-msg{
+    font-family:var(--hand);font-size:1.75rem;font-weight:600;line-height:1.2;
+    color:var(--butter);max-width:26rem;margin:1.2rem auto 0;min-height:4.5rem;
+  }
+  .no-msg.swap{animation:rise .5s ease}
+  .burst{position:fixed;z-index:50;pointer-events:none;font-size:1.6rem;color:var(--rose);line-height:1}
+  .burst:nth-child(3n){color:var(--butter)}
+  .burst:nth-child(3n+1){color:var(--lilac)}
+
+  /* ---------- progress ---------- */
+  #dots{position:fixed;bottom:1.2rem;left:0;right:0;display:flex;justify-content:center;gap:.5rem;pointer-events:none;z-index:10}
+  #dots i{display:block;width:.5rem;height:.5rem;border-radius:99px;background:rgba(255,228,236,.28);transition:all .3s ease}
+  #dots i.on{background:var(--rose);width:1.4rem}
+
+  [hidden]{display:none!important}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<main id="stage">
+
+  <!-- 1 · Cover -->
+  <section class="page active" aria-label="Page 1">
+    <div class="inner center">
+      <h1 tabindex="-1">Hey <span data-her></span>,</h1>
+      <p class="lead" id="cover-lead" style="margin-top:1rem"></p>
+      <button class="heart-btn" data-next aria-label="Kholiye">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </button>
+      <p class="tap-hint" id="cover-hint"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Reasons -->
+  <section class="page" aria-label="Page 2">
+    <div class="inner">
+      <h2 tabindex="-1" id="reasons-title"></h2>
+      <ul class="reasons" id="reasons"></ul>
+      <div class="actions"><button class="btn" data-next id="btn-2"></button></div>
+    </div>
+  </section>
+
+  <!-- 3 · Always with you -->
+  <section class="page" aria-label="Page 3">
+    <div class="inner">
+      <h2 tabindex="-1" id="wishes-title"></h2>
+      <p class="hint" id="wishes-hint"></p>
+      <div id="wishes"></div>
+      <div class="actions"><button class="btn" data-next id="btn-3"></button></div>
+    </div>
+  </section>
+
+  <!-- 4 · Letter -->
+  <section class="page" aria-label="Page 4">
+    <div class="inner">
+      <h2 tabindex="-1" id="letter-greet"></h2>
+      <p id="letter-body"></p>
+      <div class="later" id="letter-end">
+        <p class="sign"><span id="letter-signoff"></span><br><span data-me></span></p>
+        <div class="actions"><button class="btn" data-next id="btn-4"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Promises -->
+  <section class="page" aria-label="Page 5">
+    <div class="inner">
+      <h2 tabindex="-1" id="promises-title"></h2>
+      <p class="hint" id="promises-hint"></p>
+      <div id="promises"></div>
+      <div class="actions"><button class="btn" data-next id="btn-5"></button></div>
+    </div>
+  </section>
+
+  <!-- 6 · Finale -->
+  <section class="page" aria-label="Page 6">
+    <div class="inner center">
+      <div id="ask">
+        <h2 class="question" tabindex="-1" id="question"></h2>
+        <div class="choices">
+          <button class="btn" id="yes"></button>
+          <button class="btn ghost" id="no"></button>
+        </div>
+        <p class="no-msg" id="no-msg" aria-live="polite"></p>
+      </div>
+      <div id="answer" hidden>
+        <h2 class="question" tabindex="-1" id="yes-title"></h2>
+        <p class="lead" id="yes-text"></p>
+        <p class="sign" style="margin-top:1.4rem">&mdash; <span data-me></span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav id="dots" aria-hidden="true"></nav>
+
+<script>
+/* =========================================================
+   EDIT THIS PART — everything she sees is in here.
+   {her} and {me} are replaced by the names below.
+   ========================================================= */
+const CONFIG = {
+  her: "Malkin",
+  me:  "Ayush",
+
+  /* Page 1 */
+  coverLead: "Maine aapke liye ek chhoti si cheez banayi hai. Sirf aapke liye, aur kisi ke liye nahi.",
+  coverHint: "Dil par tap kijiye",
+
+  /* Page 2 */
+  reasonsTitle: "Aapki wo baatein jo mujhe pyaari hain",
+  reasons: [
+    "Aapki hansi, jab aapka poora chehra khil uthta hai.",
+    "Aapki neend bhari awaaz. Meri sabse favourite awaaz.",
+    "Aap saadhaaran dino ko bhi khaas bana deti hain.",
+    "Aapke saath main bilkul waisa reh pata hoon jaisa main hoon.",
+    "Aapka pyaar, jo bina bole bhi mehsoos hota hai."
+  ],
+  btn2: "Aage chaliye",
+
+  /* Page 3 — tap a line to open it */
+  wishesTitle: "Main hamesha aapke saath hoon",
+  wishesHint: "Jab bhi zaroorat ho, in par tap kijiye.",
+  wishes: [
+    { q: "Jab aapko meri yaad aaye",
+      a: "Main kahin nahi gaya. Main hamesha sirf aapke paas hoon, aapke saath hoon." },
+    { q: "Jab aapko akela lage",
+      a: "Aap akeli nahi hain. Main aapke saath hoon, bas ek yaad ki doori par." },
+    { q: "Jab aap udaas hon",
+      a: "Aankhein band kijiye aur gehri saans lijiye. Main aapke saath hoon, hamesha." },
+    { q: "Jab raat ko neend na aaye",
+      a: "Mujhe yaad kar lijiye. Main aapke saath jaag raha hoon." }
+  ],
+  btn3: "Meri chitthi padhiye",
+
+  /* Page 4 — the letter (blank line = new paragraph) */
+  letterGreet: "Meri pyaari {her},",
+  letter:
+`Mujhe pata hai ki abhi hum zyada der baat nahi kar paate, aur isse aapki yaad aur zyada aati hai. Isliye maine aapke liye ye chhoti si duniya banayi, taaki jab bhi aap chahein, mera ek hissa aapke paas rahe.
+
+Aap sirf meri mohabbat nahi hain. Aap wo hain jin par main bharosa karta hoon, aur jinki wajah se main behtar insaan banna chahta hoon. Mushkil dino mein bhi aapko sochkar sab halka lagne lagta hai.
+
+Aap kahin bhi hon, kuch bhi kar rahi hon, main aapko hi yaad kar raha hoon. Chhoti baat-cheet se kuch nahi badalta, bas agli baar ka intezaar aur gehra ho jaata hai.
+
+Meri zindagi mein hone ke liye shukriya, {her}. Main sach mein bahut khushnaseeb hoon.`,
+  signoff: "Hamesha aapka,",
+  btn4: "Mere vaade dekhiye",
+
+  /* Page 5 */
+  promisesTitle: "Mere vaade aapse",
+  promisesHint: "Har vaade ke dil par tap karke use pakka kijiye.",
+  promises: [
+    "Call chhoti ho tab bhi, main aapke liye waqt nikaalunga.",
+    "Main hamesha aapse sach bolunga, chahe baat mushkil ho.",
+    "Aapki jeet ko main apni jeet ki tarah celebrate karunga.",
+    "Main roz, har din, aapko hi chunta rahunga."
+  ],
+  btn5: "Ek aakhri sawaal",
+
+  /* Page 6 */
+  question: "Kya aap hamesha ke liye meri banengi?",
+  yesLabel: "Haan",
+  noLabel: "Nahi",
+
+  yesTitle: "Aapne meri duniya haseen bana di.",
+  yesText:  "Shukriya, {her}. Main aapse bahut pyaar karta hoon, aur hamesha karta rahunga. Hum hamesha saath rahenge.",
+
+  /* shown one after another each time she taps "Nahi" */
+  noLines: [
+    "Koi baat nahi. Main poori koshish karunga ki aapka ye \u201cNahi\u201d, \u201cHaan\u201d mein badal jaye.",
+    "Main haar nahi manunga. Roz aapko thoda aur khush karne ki koshish karunga.",
+    "Main intezaar karunga, kyunki aap intezaar ke laayak hain.",
+    "Ek baar aur soch lijiye na, please? Main aapko bahut khush rakhunga.",
+    "Theek hai, abhi \u201cNahi\u201d sahi. Par main koshish karta rahunga, jab tak ye \u201cHaan\u201d na ho jaye."
+  ]
+};
+/* ========================= end of edit zone ========================= */
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fill = s => s.replaceAll('{her}', CONFIG.her).replaceAll('{me}', CONFIG.me);
+const setText = (sel, str) => { $(sel).textContent = fill(str); };
+
+document.title = `${CONFIG.her} ke liye`;
+$$('[data-her]').forEach(el => el.textContent = CONFIG.her);
+$$('[data-me]').forEach(el => el.textContent = CONFIG.me);
+
+/* static copy */
+setText('#cover-lead', CONFIG.coverLead);
+setText('#cover-hint', CONFIG.coverHint);
+setText('#reasons-title', CONFIG.reasonsTitle);
+setText('#btn-2', CONFIG.btn2);
+setText('#wishes-title', CONFIG.wishesTitle);
+setText('#wishes-hint', CONFIG.wishesHint);
+setText('#btn-3', CONFIG.btn3);
+setText('#letter-greet', CONFIG.letterGreet);
+setText('#letter-signoff', CONFIG.signoff);
+setText('#btn-4', CONFIG.btn4);
+setText('#promises-title', CONFIG.promisesTitle);
+setText('#promises-hint', CONFIG.promisesHint);
+setText('#btn-5', CONFIG.btn5);
+setText('#question', CONFIG.question);
+setText('#yes', CONFIG.yesLabel);
+setText('#no', CONFIG.noLabel);
+setText('#yes-title', CONFIG.yesTitle);
+setText('#yes-text', CONFIG.yesText);
+
+/* reasons */
+CONFIG.reasons.forEach(t => {
+  const li = document.createElement('li');
+  li.textContent = fill(t);
+  $('#reasons').appendChild(li);
+});
+
+/* page 3: tap to open */
+CONFIG.wishes.forEach((w, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'wish';
+  const btn = document.createElement('button');
+  btn.className = 'wish-q';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'wish-a-' + i);
+  btn.innerHTML = '<span></span><span class="h" aria-hidden="true">\u2661</span>';
+  btn.firstChild.textContent = fill(w.q);
+  const ans = document.createElement('p');
+  ans.className = 'wish-a';
+  ans.id = 'wish-a-' + i;
+  ans.hidden = true;
+  ans.textContent = fill(w.a);
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    ans.hidden = !open;
+    $('.h', btn).textContent = open ? '\u2665' : '\u2661';
+  });
+  wrap.append(btn, ans);
+  $('#wishes').appendChild(wrap);
+});
+
+/* promises */
+CONFIG.promises.forEach(t => {
+  const b = document.createElement('button');
+  b.className = 'promise';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<span class="h" aria-hidden="true">\u2661</span><span></span>';
+  b.lastChild.textContent = fill(t);
+  b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    $('.h', b).textContent = on ? '\u2665' : '\u2661';
+  });
+  $('#promises').appendChild(b);
+});
+
+/* page navigation */
+const pages = $$('.page');
+const dots = $('#dots');
+pages.forEach(() => dots.appendChild(document.createElement('i')));
+let current = 0;
+
+pages.forEach((p, i) => { if (i !== 0) p.inert = true; });
+
+function updateDots() {
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i === current));
+}
+
+function go(n) {
+  if (n === current || n < 0 || n >= pages.length) return;
+  pages[current].classList.remove('active');
+  pages[current].inert = true;
+  current = n;
+  const p = pages[n];
+  p.inert = false;
+  p.classList.add('active');
+  p.scrollTop = 0;
+  updateDots();
+  const h = $('h1, h2', p);
+  if (h) h.focus({ preventScroll: true });
+  if (n === 3) startLetter();
+}
+
+$$('[data-next]').forEach(b => b.addEventListener('click', () => go(current + 1)));
+updateDots();
+
+/* letter typewriter (tap the text to skip) */
+let letterStarted = false;
+function startLetter() {
+  if (letterStarted) return;
+  letterStarted = true;
+  const box = $('#letter-body');
+  const full = fill(CONFIG.letter);
+  const typed = document.createElement('span');
+  const rest = document.createElement('span');
+  rest.className = 'rest';
+  box.append(typed, rest);
+
+  let i = 0, timer;
+  const finish = () => {
+    clearTimeout(timer);
+    typed.textContent = full; rest.textContent = '';
+    $('#letter-end').classList.add('show');
+  };
+  if (reduce) { finish(); return; }
+
+  rest.textContent = full;
+  box.style.cursor = 'pointer';
+  box.addEventListener('click', finish, { once: true });
+  (function tick() {
+    i++;
+    typed.textContent = full.slice(0, i);
+    rest.textContent = full.slice(i);
+    if (i >= full.length) { finish(); return; }
+    const ch = full[i - 1];
+    timer = setTimeout(tick, ch === '\n' ? 260 : /[.,!?]/.test(ch) ? 150 : 28);
+  })();
+}
+
+/* finale */
+const yes = $('#yes'), no = $('#no'), noMsg = $('#no-msg');
+let noCount = 0;
+
+no.addEventListener('click', () => {
+  noMsg.textContent = fill(CONFIG.noLines[noCount % CONFIG.noLines.length]);
+  noMsg.classList.remove('swap');
+  void noMsg.offsetWidth;
+  noMsg.classList.add('swap');
+  noCount++;
+  yes.style.transform = `scale(${Math.min(1 + noCount * 0.07, 1.4)})`;
+});
+
+yes.addEventListener('click', () => {
+  const r = yes.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  $('#ask').hidden = true;
+  $('#answer').hidden = false;
+  $('#yes-title').focus({ preventScroll: true });
+  if (reduce) return;
+  for (let i = 0; i < 48; i++) {
+    const h = document.createElement('span');
+    h.className = 'burst';
+    h.textContent = '\u2665';
+    h.style.left = cx + 'px';
+    h.style.top = cy + 'px';
+    document.body.appendChild(h);
+    const a = Math.random() * Math.PI * 2;
+    const d = 110 + Math.random() * Math.min(innerWidth, innerHeight) * 0.55;
+    const dx = Math.cos(a) * d, dy = Math.sin(a) * d - 90;
+    h.animate([
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${1 + Math.random() * 1.4}) rotate(${(Math.random() - .5) * 90}deg)`, opacity: 0 }
+    ], { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.3,1)' })
+      .onfinish = () => h.remove();
+  }
+});
+</script>
+</body>
+</html>
